@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>xixixixixixi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Background Taman Full Layar */
+        .garden-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(255, 154, 158, 0.4), rgba(254, 207, 239, 0.4)), 
+                        url('https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1920&q=80') no-repeat center center;
+            background-size: cover;
+            z-index: 1;
+        }
+
+        /* Container Tanpa Kotak Putih */
+        .card {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            padding: 20px;
+        }
+
+        /* Halaman Input Nama */
+        #input-page h2 {
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        #input-page input {
+            padding: 12px 20px;
+            width: 80%;
+            border: 2px solid #fff;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(4px);
+            border-radius: 25px;
+            outline: none;
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        #input-page input::placeholder {
+            color: #f0f0f0;
+        }
+
+        #input-page button {
+            background: linear-gradient(45deg, #ff758c, #ff7eb3);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        #input-page button:hover {
+            transform: scale(1.05);
+            background: linear-gradient(45deg, #ff5270, #ff6599);
+        }
+
+        #error-msg {
+            color: #ffcccc;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+            margin-top: 10px;
+            font-size: 14px;
+            display: none;
+        }
+
+        /* Halaman Pesan Berurutan */
+        #message-page {
+            display: none;
+        }
+
+        .text-line {
+            font-size: 28px;
+            color: #fff;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+            margin: 15px 0;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+            font-weight: 700;
+        }
+
+        .text-line.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Efek Hati Berjatuhan */
+        .heart {
+            position: absolute;
+            top: -10vh;
+            color: #ff3366;
+            font-size: 20px;
+            user-select: none;
+            z-index: 5;
+            animation: fall linear forwards;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="garden-bg"></div>
+
+    <!-- Audio Musik Romantis -->
+    <audio id="bg-music" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf756.mp3?filename=romantic-guitars-112134.mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+
+    <!-- Halaman 1: Masukkan Nama -->
+    <div class="card" id="input-page">
+        <h2>Masukkan Nama Kamu:</h2>
+        <input type="text" id="name-input" placeholder="Ketik di sini...">
+        <br>
+        <button onclick="checkName()">Buka ✨</button>
+        <p id="error-msg">Hmm, namanya bukan itu! Coba masukkan "Clara"</p>
+    </div>
+
+    <!-- Halaman 2: Pesan Romantis -->
+    <div class="card" id="message-page">
+        <div class="text-line" id="line-1">Happy Girlfriend Day Sayang 🌸</div>
+        <div class="text-line" id="line-2">makin hari makin cantik aja ✨</div>
+        <div class="text-line" id="line-3">jadi nambah sayang deh 💖</div>
+        <div class="text-line" id="line-4">wkwkwkwkwkw 🤭</div>
+    </div>
+
+    <script>
+        function checkName() {
+            const inputVal = document.getElementById('name-input').value.trim().toLowerCase();
+            const errorMsg = document.getElementById('error-msg');
+            const bgMusic = document.getElementById('bg-music');
+
+            if (inputVal === 'clara') {
+                // Memastikan musik dimainkan tepat saat tombol diklik
+                bgMusic.play().then(() => {
+                    console.log("Musik berhasil diputar");
+                }).catch(error => {
+                    console.log("Gagal memutar musik:", error);
+                });
+
+                document.getElementById('input-page').style.display = 'none';
+                document.getElementById('message-page').style.display = 'block';
+
+                showMessages();
+                setInterval(createHeart, 300);
+            } else {
+                errorMsg.style.display = 'block';
+            }
+        }
+
+        function showMessages() {
+            const lines = ['line-1', 'line-2', 'line-3', 'line-4'];
+            lines.forEach((lineId, index) => {
+                setTimeout(() => {
+                    document.getElementById(lineId).classList.add('show');
+                }, (index + 1) * 1200);
+            });
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 18) + 'px';
+            
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
